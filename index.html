@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Movimiento Consciente</title>
+<style>
+    :root {
+        --color-violeta-claro: #d9c3f5;
+        --color-verde-claro: #b6e6b0;
+        --color-violeta-oscuro: #6a3fa0;
+        --color-violeta-med: #a88cd6;
+        --color-texto-claro: #2c1a57;
+        --color-fondo-claro: linear-gradient(135deg, var(--color-violeta-claro), var(--color-verde-claro));
+        --color-fondo-oscuro: linear-gradient(135deg, #3a2455, #254127);
+        --color-texto-oscuro: #dcd6f7;
+        --color-fondo-seccion-claro: rgba(255, 255, 255, 0.7);
+        --color-fondo-seccion-oscuro: rgba(50, 40, 70, 0.85);
+        --color-acordeon-header-claro: #bfa8ff;
+        --color-acordeon-header-oscuro: #532e7a;
+        --color-acordeon-content-claro: #e7dcff;
+        --color-acordeon-content-oscuro: #6e529f;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: var(--color-fondo-claro);
+        color: var(--color-texto-claro);
+        min-height: 100vh;
+        transition: background 0.5s, color 0.5s;
+    }
+    header {
+        background: var(--color-violeta-oscuro);
+        color: white;
+        text-align: center;
+        padding: 2em 0;
+        position: relative;
+        transition: background 0.5s;
+    }
+    nav {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        background-color: rgba(58, 35, 91, 0.8);
+        padding: 10px;
+        transition: background-color 0.5s;
+    }
+    nav a {
+        text-decoration: none;
+        color: #f2eaff;
+        font-weight: bold;
+        transition: color 0.3s, text-shadow 0.3s;
+        position: relative;
+    }
+    nav a:hover {
+        color: #d4c1ff;
+        text-shadow: 0 0 8px #d4c1ff;
+    }
+    section {
+        padding: 2em;
+        max-width: 900px;
+        margin: auto;
+        position: relative;
+        background: var(--color-fondo-seccion-claro);
+        border-radius: 10px;
+        margin-bottom: 2em;
+        box-shadow: 0 4px 15px rgba(106, 68, 151, 0.3);
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    section.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    h2 {
+        color: var(--color-violeta-oscuro);
+        margin-bottom: 1em;
+        line-height: 1.2;
+        padding-left: 0;
+        transition: color 0.5s;
+    }
+    h3 {
+        color: #4a247a;
+        margin-top: 1.2em;
+        margin-bottom: 0.5em;
+        transition: color 0.5s;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    footer {
+        text-align: center;
+        padding: 1em;
+        background: var(--color-violeta-oscuro);
+        color: white;
+        margin-top: 2em;
+        transition: background 0.5s;
+        font-size: 0.9em;
+    }
+    .servicios {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1em;
+    }
+    .servicio {
+        background-color: #fff;
+        border-radius: 8px;
+        padding: 1em;
+        box-shadow: 0 4px 8px rgba(106, 68, 151, 0.2);
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+        cursor: default;
+    }
+    .servicio:hover {
+        transform: scale(1.05);
+        box-shadow: 0 12px 24px rgba(106, 68, 151, 0.5);
+        background-color: #f4ebff;
+    }
+
+    /* Íconos SVG animados simples */
+    .icon-svg {
+        width: 32px;
+        height: 32px;
+        fill: #6a3fa0;
+        animation: pulse 3s ease-in-out infinite;
+        flex-shrink: 0;
+    }
+    body.dark .icon-svg {
+        fill: #dcd6f7;
+    }
+    @keyframes pulse {
+        0%, 100% {
+            transform: scale(1);
+            opacity: 0.8;
+        }
+        50% {
+            transform: scale(1.15);
+            opacity: 1;
+        }
+    }
+
+    /* Estilos acordeón */
+    .accordion-item {
+        border: 1px solid var(--color-violeta-oscuro);
+        border-radius: 8px;
+        margin-bottom: 1em;
+        background-color: #f0e8ff;
+        overflow: hidden;
+        transition: background-color 0.5s, border-color 0.5s;
+    }
+    .accordion-header {
+        background-color: var(--color-acordeon-header-claro);
+        color: var(--color-texto-claro);
+        cursor: pointer;
+        padding: 15px 20px;
+        font-weight: bold;
+        user-select: none;
+        transition: background-color 0.3s, color 0.3s;
+    }
+    .accordion-header:hover {
+        background-color: #8a4bff;
+        color: white;
+    }
+    .accordion-content {
+        max-height: 0;
+        padding: 0 20px;
+        overflow: hidden;
+        transition: max-height 0.4s ease, padding 0.4s ease, background-color 0.5s, color 0.5s;
+        color: #3a1a85;
+        line-height: 1.6;
+        background-color: var(--color-acordeon-content-claro);
+    }
+    .accordion-content.open {
+        padding: 15px 20px;
+        max-height: 500px; /* Suficiente para el texto */
+    }
+
+    /* Botón modo oscuro */
+    #toggle-theme {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background-color: var(--color-violeta-oscuro);
+        color: white;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: bold;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        transition: background-color 0.5s, color 0.5s;
+        z-index: 999;
+    }
+    #toggle-theme:hover {
+        background-color: #8a4bff;
+    }
+
+    /* Modo oscuro styles */
+    body.dark {
+        background: var(--color-fondo-oscuro);
+        color: var(--color-texto-oscuro);
+    }
+    body.dark header {
+        background: #321a66;
+    }
+    body.dark nav {
+        background-color: rgba(20, 10, 40, 0.8);
+    }
+    body.dark nav a {
+        color: #dcd6f7;
+    }
+    body.dark nav a:hover {
+        color: #f0e8ff;
+        text-shadow: 0 0 8px #f0e8ff;
+    }
+    body.dark section {
+        background: var(--color-fondo-seccion-oscuro);
+        box-shadow: 0 4px 15px rgba(90, 75, 140, 0.8);
+    }
+    body.dark h2 {
+        color: #d7cfff;
+    }
+    body.dark h3 {
+        color: #b4a6d6;
+    }
+    body.dark footer {
+        background: #321a66;
+        color: #dcd6f7;
+    }
+    body.dark .servicio {
+        background-color: #503f8f;
+        box-shadow: 0 4px 8px rgba(50, 40, 90, 0.7);
+        color: #d7cfff;
+    }
+    body.dark .servicio:hover {
+        box-shadow: 0 8px 16px rgba(90, 75, 140, 1);
+        background-color: #6957c1;
+    }
+    body.dark .accordion-item {
+        border-color: #532e7a;
+        background-color: #4a357e;
+    }
+    body.dark .accordion-header {
+        background-color: var(--color-acordeon-header-oscuro);
+        color: var(--color-texto-oscuro);
+    }
+    body.dark .accordion-header:hover {
+        background-color: #8a4bff;
+        color: white;
+    }
+    body.dark .accordion-content {
+        background-color: var(--color-acordeon-content-oscuro);
+        color: #ddd9ff;
+    }
+</style>
+</head>
+<body>
+<button id="toggle-theme">Modo Oscuro</button>
+
+<header>
+    <h1>Movimiento Consciente</h1>
+    <p>Bienestar, sanación y conexión espiritual</p>
+</header>
+
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#aprende-mas">Aprende más</a>
+    <a href="#sobre">Sobre mí</a>
+    <a href="#contacto">Contacto</a>
+</nav>
+
+<section id="inicio" class="reveal">
+    <h2>Inicio</h2>
+    <p>
+        En <strong>Movimiento Consciente</strong> ofrecemos terapias y
+        herramientas para tu bienestar emocional, mental y espiritual.
+    </p>
+
+    <div class="servicios">
+        <div class="servicio">
+            <h3>
+                <svg class="icon-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <circle cx="32" cy="32" r="30" stroke="#6a3fa0" stroke-width="4" fill="none"/>
+                    <line x1="32" y1="10" x2="32" y2="54" stroke="#6a3fa0" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="10" y1="32" x2="54" y2="32" stroke="#6a3fa0" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                Radiestesia
+            </h3>
+            <p>Uso de péndulo y energía para armonizar tu campo energético.</p>
+        </div>
+        <div class="servicio">
+            <h3>
+                <svg class="icon-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <path d="M32 6 C45 6, 54 20, 54 36 C54 52, 45 58, 32 58 C19 58, 10 52, 10 36 C10 20, 19 6, 32 6 Z" stroke="#6a3fa0" stroke-width="4" fill="none"/>
+                    <circle cx="32" cy="36" r="10" stroke="#6a3fa0" stroke-width="4" fill="none"/>
+                </svg>
+                Registros Akáshicos
+            </h3>
+            <p>Lecturas para acceder a la información de tu alma.</p>
+        </div>
+        <div class="servicio">
+            <h3>
+                <svg class="icon-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <polygon points="32,6 50,58 14,58" stroke="#6a3fa0" stroke-width="4" fill="none" />
+                    <line x1="32" y1="6" x2="32" y2="58" stroke="#6a3fa0" stroke-width="4" />
+                </svg>
+                Sanación con el Arcángel Miguel
+            </h3>
+            <p>Limpieza energética y protección divina.</p>
+        </div>
+        <div class="servicio">
+            <h3>
+                <svg class="icon-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <circle cx="32" cy="32" r="28" stroke="#6a3fa0" stroke-width="4" fill="none" />
+                    <line x1="32" y1="18" x2="32" y2="46" stroke="#6a3fa0" stroke-width="4" stroke-linecap="round" />
+                    <line x1="18" y1="32" x2="46" y2="32" stroke="#6a3fa0" stroke-width="4" stroke-linecap="round" />
+                </svg>
+                Oráculo
+            </h3>
+            <p>Mensajes y guía espiritual a través de cartas.</p>
+        </div>
+    </div>
+</section>
+
+<section id="aprende-mas" class="aprende-mas reveal">
+    <h2>Aprende más</h2>
+
+    <div class="accordion-item">
+        <div class="accordion-header">Radiestesia</div>
+        <div class="accordion-content">
+            <p>
+                La radiestesia es una práctica ancestral que utiliza un péndulo o varillas para detectar energías y desequilibrios en el cuerpo o en el entorno. Se cree que permite identificar bloqueos energéticos y promover la armonización del campo energético, facilitando la sanación física y emocional.
+            </p>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">Registros Akáshicos</div>
+        <div class="accordion-content">
+            <p>
+                Los Registros Akáshicos son una especie de archivo universal que contiene toda la información del alma y sus experiencias pasadas, presentes y futuras. A través de la lectura de estos registros, se puede obtener guía, comprensión y sanación profunda en el camino personal y espiritual.
+            </p>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">Sanación con el Arcángel Miguel</div>
+        <div class="accordion-content">
+            <p>
+                El Arcángel Miguel es conocido como un poderoso protector y sanador espiritual. La sanación con él implica invocar su energía para limpiar energías negativas, brindar protección divina y fortalecer el campo energético de la persona, ayudando a liberar miedos y bloqueos.
+            </p>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">Oráculo</div>
+        <div class="accordion-content">
+            <p>
+                El oráculo es una herramienta de conexión espiritual que utiliza cartas, símbolos o imágenes para transmitir mensajes del inconsciente o del universo. Mediante la interpretación de estas señales, se obtiene guía y claridad para tomar decisiones y avanzar en el camino de la vida.
+            </p>
+        </div>
+    </div>
+
+    <p>
+        En <strong>Movimiento Consciente</strong> te acompañamos a descubrir y profundizar en estas prácticas para que puedas experimentar bienestar, equilibrio y crecimiento personal.
+    </p>
+</section>
+
+<section id="sobre" class="reveal">
+    <h2>Sobre mí</h2>
+    <p>
+        Mi nombre es <strong>Romina Bonolini</strong>. Me dedico a guiar
+        procesos de sanación y conexión espiritual utilizando herramientas
+        energéticas y espirituales para acompañarte en tu camino personal.
+    </p>
+</section>
+
+<section id="contacto" class="reveal">
+    <h2>Contacto</h2>
+    <p>Podés comunicarte conmigo a través de Instagram:</p>
+    <p>
+        <a
+            href="https://www.instagram.com/movimientoconsciente11/"
+            target="_blank"
+            >Instagram - Movimiento Consciente</a
+        >
+    </p>
+</section>
+
+<footer>
+    &copy; 2025 Movimiento Consciente - Todos los derechos reservados<br/>
+    Web Creator: <a href="https://www.instagram.com/danteferrey_/" target="_blank" style="color: #d4c1ff; text-decoration: underline;">Dante Ferreyra</a>
+</footer>
+
+<script>
+    // Modo Oscuro / Claro
+    const toggleBtn = document.getElementById('toggle-theme');
+    toggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        if(document.body.classList.contains('dark')) {
+            toggleBtn.textContent = 'Modo Claro';
+        } else {
+            toggleBtn.textContent = 'Modo Oscuro';
+        }
+    });
+
+    // Animacion scroll reveal simple
+    function revealOnScroll() {
+        const reveals = document.querySelectorAll('.reveal');
+        for(let i = 0; i < reveals.length; i++) {
+            const windowHeight = window.innerHeight;
+            const elementTop = reveals[i].getBoundingClientRect().top;
+            const revealPoint = 150;
+
+            if(elementTop < windowHeight - revealPoint) {
+                reveals[i].classList.add('visible');
+            } else {
+                reveals[i].classList.remove('visible');
+            }
+        }
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+    // Accordion toggle
+    const headers = document.querySelectorAll('.accordion-header');
+    headers.forEach(header => {
+        header.addEventListener('click', () => {
+            const content = header.nextElementSibling;
+            const isOpen = content.classList.contains('open');
+            if (isOpen) {
+                content.classList.remove('open');
+            } else {
+                // Close others if you want only one open at a time:
+                document.querySelectorAll('.accordion-content.open').forEach(openContent => {
+                    openContent.classList.remove('open');
+                });
+                content.classList.add('open');
+            }
+        });
+    });
+</script>
+</body>
+</html>
