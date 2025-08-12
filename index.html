@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Movimiento Consciente</title>
 <style>
+    /* -- Aquí va todo tu CSS original sin cambios -- */
     :root {
         --color-violeta-claro: #d9c3f5;
         --color-verde-claro: #b6e6b0;
@@ -178,10 +179,9 @@
     }
 
     /* Botón modo oscuro */
-    #toggle-theme {
+    #toggle-theme, #toggle-lang {
         position: fixed;
         top: 20px;
-        right: 20px;
         background-color: var(--color-violeta-oscuro);
         color: white;
         border: none;
@@ -192,9 +192,16 @@
         box-shadow: 0 2px 8px rgba(0,0,0,0.3);
         transition: background-color 0.5s, color 0.5s;
         z-index: 999;
+        user-select: none;
     }
-    #toggle-theme:hover {
+    #toggle-theme {
+        right: 20px;
+    }
+    #toggle-theme:hover, #toggle-lang:hover {
         background-color: #8a4bff;
+    }
+    #toggle-lang {
+        right: 130px;
     }
 
     /* Modo oscuro styles */
@@ -259,21 +266,22 @@
 <body>
 <button id="toggle-theme">Modo Oscuro</button>
 
+
 <header>
-    <h1>Movimiento Consciente</h1>
-    <p>Bienestar, sanación y conexión espiritual</p>
+    <h1 id="title">Movimiento Consciente</h1>
+    <p id="subtitle">Bienestar, sanación y conexión espiritual</p>
 </header>
 
 <nav>
-    <a href="#inicio">Inicio</a>
-    <a href="#aprende-mas">Aprende más</a>
-    <a href="#sobre">Sobre mí</a>
-    <a href="#contacto">Contacto</a>
+    <a href="#inicio" id="nav-inicio">Inicio</a>
+    <a href="#aprende-mas" id="nav-aprende">Aprende más</a>
+    <a href="#sobre" id="nav-sobre">Sobre mí</a>
+    <a href="#contacto" id="nav-contacto">Contacto</a>
 </nav>
 
 <section id="inicio" class="reveal">
-    <h2>Inicio</h2>
-    <p>
+    <h2 id="inicio-title">Inicio</h2>
+    <p id="inicio-text">
         En <strong>Movimiento Consciente</strong> ofrecemos terapias y
         herramientas para tu bienestar emocional, mental y espiritual.
     </p>
@@ -288,6 +296,8 @@
                 </svg>
                 Radiestesia
             </h3>
+            <img src="radiestesia.jpg" alt="Radiestesia" style="max-width:100%; border-radius:10px; margin-top:10px;">
+
             <p>Uso de péndulo y energía para armonizar tu campo energético.</p>
         </div>
         <div class="servicio">
@@ -298,6 +308,8 @@
                 </svg>
                 Registros Akáshicos
             </h3>
+            <img src="registros.jpg" alt="Registros Akáshicos" style="max-width:100%; border-radius:10px; margin-top:10px;">
+
             <p>Lecturas para acceder a la información de tu alma.</p>
         </div>
         <div class="servicio">
@@ -308,6 +320,8 @@
                 </svg>
                 Sanación con el Arcángel Miguel
             </h3>
+            <img src="arcangel.jpg" alt="Sanación con el Arcángel Miguel" style="max-width:100%; border-radius:10px; margin-top:10px;">
+
             <p>Limpieza energética y protección divina.</p>
         </div>
         <div class="servicio">
@@ -319,13 +333,15 @@
                 </svg>
                 Oráculo
             </h3>
+            <img src="oraculo.jpg" alt="Oráculo" style="max-width:100%; border-radius:10px; margin-top:10px;">
+            
             <p>Mensajes y guía espiritual a través de cartas.</p>
         </div>
     </div>
 </section>
 
 <section id="aprende-mas" class="aprende-mas reveal">
-    <h2>Aprende más</h2>
+    <h2 id="aprende-title">Aprende más</h2>
 
     <div class="accordion-item">
         <div class="accordion-header">Radiestesia</div>
@@ -369,29 +385,22 @@
 </section>
 
 <section id="sobre" class="reveal">
-    <h2>Sobre mí</h2>
-    <p>
-        Mi nombre es <strong>Romina Bonolini</strong>. Me dedico a guiar
-        procesos de sanación y conexión espiritual utilizando herramientas
-        energéticas y espirituales para acompañarte en tu camino personal.
+    <h2 id="sobre-title">Sobre mí</h2>
+    <p id="sobre-text">
+        Mi nombre es <strong>Romina Bonolini</strong>. Me dedico a guiar procesos de sanación y conexión espiritual utilizando herramientas energéticas y espirituales para acompañarte en tu camino personal.
     </p>
 </section>
 
 <section id="contacto" class="reveal">
-    <h2>Contacto</h2>
-    <p>Podés comunicarte conmigo a través de Instagram:</p>
+    <h2 id="contacto-title">Contacto</h2>
+    <p id="contacto-text">Podés comunicarte conmigo a través de Instagram:</p>
     <p>
-        <a
-            href="https://www.instagram.com/movimientoconsciente11/"
-            target="_blank"
-            >Instagram - Movimiento Consciente</a
-        >
+        <a href="https://www.instagram.com/movimientoconsciente11/" target="_blank" id="contacto-link-text" style="color: var(--color-violeta-oscuro); font-weight: bold; text-decoration: none;">Instagram - Movimiento Consciente</a>
     </p>
 </section>
 
 <footer>
-    &copy; 2025 Movimiento Consciente - Todos los derechos reservados<br/>
-    Web Creator: <a href="https://www.instagram.com/danteferrey_/" target="_blank" style="color: #d4c1ff; text-decoration: underline;">Dante Ferreyra</a>
+    Web Creator: <a href="https://www.instagram.com/danteferrey_/" target="_blank" style="color: #d9c3f5; text-decoration: none;">Dante Ferreyra</a>
 </footer>
 
 <script>
@@ -433,13 +442,56 @@
             if (isOpen) {
                 content.classList.remove('open');
             } else {
-                // Close others if you want only one open at a time:
+                // Cierra otros acordeones abiertos para que solo uno esté abierto
                 document.querySelectorAll('.accordion-content.open').forEach(openContent => {
                     openContent.classList.remove('open');
                 });
                 content.classList.add('open');
             }
         });
+    });
+
+    // Cambio de idioma simple
+    const translations = {
+        en: {
+            title: "Conscious Movement",
+            subtitle: "Well-being, healing and spiritual connection",
+            "inicio-title": "Home",
+            "inicio-text": "At <strong>Conscious Movement</strong> we offer therapies and tools for your emotional, mental, and spiritual well-being.",
+            "aprende-title": "Learn More",
+            "sobre-title": "About Me",
+            "sobre-text": "My name is <strong>Romina Bonolini</strong>. I guide healing and spiritual connection processes using energetic and spiritual tools to accompany you on your personal journey.",
+            "contacto-title": "Contact",
+            "contacto-text": "You can reach me through Instagram:",
+            "contacto-link-text": "Instagram - Movimiento Consciente"
+        },
+        es: {
+            title: "Movimiento Consciente",
+            subtitle: "Bienestar, sanación y conexión espiritual",
+            "inicio-title": "Inicio",
+            "inicio-text": "En <strong>Movimiento Consciente</strong> ofrecemos terapias y herramientas para tu bienestar emocional, mental y espiritual.",
+            "aprende-title": "Aprende más",
+            "sobre-title": "Sobre mí",
+            "sobre-text": "Mi nombre es <strong>Romina Bonolini</strong>. Me dedico a guiar procesos de sanación y conexión espiritual utilizando herramientas energéticas y espirituales para acompañarte en tu camino personal.",
+            "contacto-title": "Contacto",
+            "contacto-text": "Podés comunicarte conmigo a través de Instagram:",
+            "contacto-link-text": "Instagram - Movimiento Consciente"
+        }
+    };
+
+    let currentLang = "es";
+
+    const toggleLangBtn = document.getElementById("toggle-lang");
+    toggleLangBtn.addEventListener("click", () => {
+        currentLang = currentLang === "es" ? "en" : "es";
+        toggleLangBtn.textContent = currentLang === "es" ? "English" : "Español";
+
+        for (const [key, value] of Object.entries(translations[currentLang])) {
+            const el = document.getElementById(key);
+            if (el) {
+                el.innerHTML = value;
+            }
+        }
     });
 </script>
 </body>
